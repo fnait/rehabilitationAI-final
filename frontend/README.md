@@ -1,6 +1,6 @@
-# Frontend rehabilitationAI
+# Frontend RehabilitationCV
 
-Frontend-частина застосунку rehabilitationAI (React + Vite).
+Frontend-частина застосунку RehabilitationCV (React + Vite).
 
 ## Запуск
 ```bash

@@ -24,7 +24,7 @@ function Header({ onOpenLogin, onOpenRegister }) {
   return (
     <header className="header">
       <div className="container header__content">
-        <button type="button" className="logo logo-button" onClick={() => navigate(isDoctor ? "/doctor" : "/dashboard")}>RehabAI</button>
+        <button type="button" className="logo logo-button" onClick={() => navigate(isDoctor ? "/doctor" : "/dashboard")}>RehabilitationCV</button>
 
         <nav className="nav">
           {user ? (
