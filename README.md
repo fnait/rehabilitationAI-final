@@ -1,15 +1,13 @@
 # RehabilitationCV
+**Current version:** `0.16.9`
+RehabilitationCV is a React + Vite web application for at-home rehabilitation, featuring patient and doctor roles, CV-based exercise analysis (MediaPipe), and progress tracking stored in Firebase/Firestore.
 
-**Поточна версія:** `0.16.9`
-
-RehabilitationCV — React + Vite вебзастосунок для домашньої реабілітації з ролями пацієнта і лікаря, CV-аналізом вправ (MediaPipe) та збереженням прогресу у Firebase/Firestore.
-
-## Стек
+## Stack
 - Frontend: React, Vite, React Router, i18next
-- CV-аналіз руху: MediaPipe Pose Landmarker
-- Backend/дані: Firebase Auth + Firestore
+- Movement CV analysis: MediaPipe Pose Landmarker
+- Backend/data: Firebase Auth + Firestore
 
-## Запуск frontend
+## Running the frontend
 ```bash
 cd frontend
 npm install
@@ -17,7 +15,7 @@ cp .env.example .env
 npm run dev
 ```
 
-## Змінні середовища (`frontend/.env`)
+## Environment variables (`frontend/.env`)
 ```env
 VITE_FIREBASE_API_KEY=
 VITE_FIREBASE_AUTH_DOMAIN=
@@ -27,18 +25,18 @@ VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
 ```
 
-## Короткий flow
-- **Пацієнт:** вхід/реєстрація → Dashboard → окремі вправи або готове заняття → збереження результатів → Progress.
-- **Лікар:** Doctor Dashboard → перегляд пацієнтів → сторінка пацієнта з результатами → створення/редагування призначеного плану.
+## Brief flow
+- **Patient:** sign in/register → Dashboard → individual exercises or a pre-built workout → results saved → Progress.
+- **Doctor:** Doctor Dashboard → view patients → patient page with results → create/edit an assigned plan.
 
 ## Firestore collections
 `users`, `exerciseResults`, `workoutResults`, `assignedPlans`, `personalPlans`.
 
-## Роль doctor
-Роль задається полем `role` у документі користувача в `users` (`"doctor"` для лікаря).
+## Doctor role
+The role is set via the `role` field on the user's document in `users` (`"doctor"` for a doctor).
 
-## Важливі обмеження та примітки
-- Відео з камери **не зберігається** і **не відправляється** у Firestore; зберігаються лише результати/метадані виконання.
-- CV-аналіз у проєкті є **prototype/MVP** і **не є медичною діагностикою**.
-- У дипломній версії використано спрощену модель доступу лікаря до пацієнтів. Для production-версії потрібно додати явне закріплення пацієнта за лікарем.
-- У поточній версії готове заняття працює як MVP-сценарій, а точність покрокового підрахунку залежить від коректного проходження вправ користувачем.
+## Important limitations and notes
+- Camera video is **not stored** and **not sent** to Firestore; only exercise results/metadata are saved.
+- The CV analysis in this project is a **prototype/MVP** and **is not a medical diagnostic tool**.
+- The thesis version uses a simplified model for doctor-to-patient access. A production version would need explicit assignment of patients to doctors.
+- In the current version, the pre-built workout works as an MVP scenario, and the accuracy of step-by-step counting depends on the user performing exercises correctly.
